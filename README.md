@@ -8,12 +8,12 @@ outside its API. This crate does those three things once.
 | ---------------- | ------------------------------------------------------------------------------------------------ |
 | `LauncherOnly`   | Listener for `axum::serve` that admits root, the owner of the socket folder and the app itself  |
 | `prepare_socket` | Removes a socket left by a previous run, refuses a path that is not a socket or still listens   |
-| `serve_static`   | Serves the files of the interface folder, `index.html` for `/`, never the API or a path outside |
+| `serve_static`   | Serves the files of the interface folder, `index.html` for `/`, never the API or a path outside. Sends the `.gz` beside a file when the browser takes it |
 
 An application depends on it through Git, at a tag.
 
 ```toml
-nas-app-core = { git = "https://github.com/ValerioGc/nas-app-core", tag = "v0.1.0" }
+nas-app-core = { git = "https://github.com/ValerioGc/nas-app-core", tag = "v0.2.0" }
 ```
 
 ```rust
