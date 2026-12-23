@@ -13,7 +13,7 @@ outside its API. This crate does those three things once.
 An application depends on it through Git, at a tag.
 
 ```toml
-nas-app-core = { git = "https://github.com/ValerioGc/nas-app-core", tag = "v0.2.0" }
+nas-app-core = { git = "https://github.com/ValerioGc/nas-app-core", tag = "v0.2.1" }
 ```
 
 ```rust
