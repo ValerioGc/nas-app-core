@@ -1,5 +1,3 @@
-//! The built interface of an app, served from its folder for every path outside the API.
-
 use axum::{
     http::{header, HeaderMap, HeaderValue, StatusCode},
     response::{IntoResponse, Response},
@@ -34,9 +32,8 @@ async fn compressed(file: &Path, headers: &HeaderMap) -> Option<Vec<u8>> {
     tokio::fs::read(copy).await.ok()
 }
 
-/// Answers `path` with the file under `ui_dir`, `index.html` for `/`. The API is never a file, and
-/// a path that leaves the folder is refused. `headers`, those of the request, say whether the gzip
-/// copy of the file can be sent.
+/// `index.html` answers `/`, the API is never a file, and a path that leaves the folder is refused.
+/// `headers` of the request decide on the gzip copy.
 pub async fn serve_static(ui_dir: &Path, path: &str, headers: &HeaderMap) -> Response {
     if path.starts_with("/api/") || path == "/api" {
         return StatusCode::NOT_FOUND.into_response();

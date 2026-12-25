@@ -1,6 +1,6 @@
-//! Restricts the app socket to the launcher. All apps share the group of the socket folder, so file
-//! permissions alone would let any of them connect. Each connection is checked against the peer
-//! uid, which must be root, the owner of the socket folder (the launcher) or the app itself.
+//! Restricts the app socket to the launcher. All apps share the group of the socket folder, so
+//! every connection is checked against the peer uid, which must be root, the launcher or the app
+//! itself.
 
 use axum::serve::Listener;
 use std::{
@@ -40,7 +40,6 @@ impl LauncherOnly {
     }
 }
 
-/// Parent folder of the socket, or the current folder for a bare name.
 fn folder_of(socket: &Path) -> PathBuf {
     match socket.parent() {
         Some(folder) if !folder.as_os_str().is_empty() => folder.to_owned(),

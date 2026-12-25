@@ -3,8 +3,7 @@
 use std::{io::ErrorKind, os::unix::fs::FileTypeExt, path::Path};
 use tokio::net::UnixStream;
 
-/// Removes a socket left by a previous run, and refuses a path that is not a socket or that an
-/// app still listens on.
+/// Removes a stale socket, and refuses a path that is not a socket or that an app still listens on.
 pub async fn prepare_socket(path: &Path) -> Result<(), String> {
     if let Ok(metadata) = tokio::fs::symlink_metadata(path).await {
         if !metadata.file_type().is_socket() {
